@@ -1,0 +1,72 @@
+"""A small handbook the chat answers from: a bike-share scheme's rules.
+
+Sixty short entries, written for this project. Every answer the assistant gives
+has to come from one of them; when nothing matches, it says so.
+"""
+
+DOCS = [
+    ("membership", "Joining", "A monthly pass costs 250 EGP and covers unlimited rides under 45 minutes. An annual pass costs 2,400 EGP and covers the same rides for twelve months."),
+    ("membership", "Student rate", "Students with a valid university card pay 150 EGP a month. The card has to be shown once at a hub when the pass is activated."),
+    ("membership", "Cancelling a pass", "A pass can be cancelled from the account page at any time. The current month is not refunded, and the pass stops at the end of the paid period."),
+    ("membership", "Freezing a pass", "A monthly pass can be frozen for up to 30 days a year, in one block. Frozen days are added to the end of the pass."),
+    ("pricing", "Ride length", "The first 45 minutes of every ride are included in a pass. After that the ride costs 8 EGP for each additional 15 minutes."),
+    ("pricing", "Single rides", "Without a pass, a ride costs 20 EGP for the first 45 minutes and 8 EGP for each 15 minutes after that."),
+    ("pricing", "Deposit", "A refundable deposit of 300 EGP is taken when an account is created. It is returned within five working days of closing the account."),
+    ("pricing", "Lost bike fee", "A bike not returned within 24 hours is charged at 4,000 EGP, which is the replacement cost, and the account is suspended until it is settled."),
+    ("pricing", "Damaged bike", "Damage beyond normal wear is charged at cost, with a written quote sent before any charge is made."),
+    ("riding", "Where you can ride", "Bikes may be ridden in cycle lanes, on roads with a speed limit of 60 km/h or less, and in parks where cycling is signed. Riding on pavements is not allowed."),
+    ("riding", "Helmets", "Helmets are recommended for adults and required for riders under 16. A helmet can be rented at any staffed hub for 10 EGP a day."),
+    ("riding", "Lights at night", "From sunset to sunrise both lights must be on. A bike with a failed light should be docked and reported, not ridden."),
+    ("riding", "Carrying things", "Baskets take up to 5 kg. Carrying a passenger on the frame, the basket or the rear rack is not allowed."),
+    ("docking", "Returning a bike", "A ride ends when the bike is clicked into a dock and the light on the dock turns green. Leaving a bike beside a dock does not end the ride."),
+    ("docking", "Full dock", "If a dock is full, the app shows the three nearest docks with free spaces. The ride stays open until a bike is docked, but the extra time is not charged if the app was used to find the dock."),
+    ("docking", "Out of area", "Bikes taken outside the service area are charged 50 EGP and the account is flagged. Three flags in a month suspends the account."),
+    ("docking", "Reporting a broken dock", "A dock that will not accept a bike can be reported from the app. The ride is closed remotely if the report is confirmed by the next rider."),
+    ("account", "Changing email", "The email on an account can be changed from settings; a confirmation link goes to the new address and the change applies when it is clicked."),
+    ("account", "Lost card", "A lost membership card is cancelled from the app and a replacement is posted within seven working days for 50 EGP."),
+    ("account", "Two accounts", "One person may hold one account. A second account found sharing a card or a bank card is merged into the first and the duplicate pass is cancelled."),
+    ("account", "Deleting an account", "An account can be deleted when no ride is open. The deposit is refunded to the original payment method within five working days."),
+    ("safety", "Accidents", "Any accident involving another person must be reported to the police and to the scheme within 24 hours. The bike should not be moved unless it is unsafe where it is."),
+    ("safety", "Theft", "A stolen bike must be reported to the police and to the scheme the same day. With a police report the lost bike fee is waived once a year."),
+    ("safety", "Weather", "Bikes are not to be ridden in standing water above the axle or in high winds. Service is suspended during a red weather warning."),
+    ("support", "Response times", "Messages sent through the app are answered within one working day. Phone support is open 8am to 8pm every day."),
+    ("support", "Refunds", "A charge that is wrong can be disputed within 30 days. Disputes are answered within five working days, and a refund goes back to the payment method used."),
+    ("support", "Accessibility", "Adaptive bikes are available at four hubs: Corniche, University, Stadium and Market. They are booked two days ahead through the app."),
+    ("hubs", "Opening hours", "Staffed hubs are open 7am to 10pm. Unstaffed docks are available 24 hours."),
+    ("hubs", "Number of hubs", "The scheme runs 42 hubs and 380 docks across the city, with a bike at roughly nine out of ten docks at any time."),
+    ("hubs", "Bike types", "Three types: standard, electric-assist and adaptive. Electric-assist bikes cost 5 EGP extra per ride and have a 40 km range."),
+    ("hubs", "Charging electric bikes", "Electric bikes are charged at the hub when docked. A bike below 20 percent range shows as unavailable in the app."),
+    ("app", "Finding a bike", "The app map shows bikes and free docks in real time, refreshed every 30 seconds."),
+    ("app", "Reserving a bike", "A bike can be reserved for 10 minutes for free. A reservation that is not used releases the bike and counts as a cancelled ride."),
+    ("app", "Offline use", "A ride can be started without a connection by entering the bike number, but it will not show in the app until the phone reconnects."),
+    ("app", "Receipts", "Every ride produces a receipt in the app, kept for two years and downloadable as a PDF."),
+    ("rules", "Age", "Riders must be 14 or older. Riders under 18 need a parent or guardian named on the account."),
+    ("rules", "Traffic rules", "All traffic rules apply to bikes. Riding through a red light suspends the account for a week on the first offence."),
+    ("rules", "Parking", "A bike must be docked, never locked to street furniture. A bike found locked outside a dock is charged as a lost bike until it is recovered."),
+    ("rules", "Alcohol", "Riding while over the legal alcohol limit is treated as driving while over the limit and the account is closed permanently."),
+    ("rules", "Fines", "Fines issued by the police are the rider's responsibility. The scheme passes on a fine plus a 25 EGP administration fee."),
+    ("maintenance", "Reporting a fault", "A fault is reported from the app with the bike number. The bike is marked unavailable immediately and collected within two working days."),
+    ("maintenance", "Brake checks", "Brakes are checked at every hub service, every 500 km or every 30 days, whichever comes first."),
+    ("maintenance", "Tyres", "Tyres are replaced when tread is below 1 mm or after three punctures in a month."),
+    ("maintenance", "Bike age", "Bikes are retired at five years or 25,000 km. Retired bikes are sold to a local workshop for parts."),
+    ("payments", "Accepted cards", "Visa and Mastercard debit and credit cards are accepted. Prepaid cards are not."),
+    ("payments", "Failed payment", "A failed payment is retried after three days. If it fails twice the account is suspended until it is paid."),
+    ("payments", "Auto renew", "Monthly passes renew automatically unless auto renew is switched off at least two days before the end date."),
+    ("payments", "Invoices", "A yearly invoice for a business account is issued in January and can be paid by bank transfer."),
+    ("business", "Corporate accounts", "A business can buy seats for staff at 200 EGP a month per seat, with a single invoice and an admin page for the seats."),
+    ("business", "Universities", "Universities get the student rate for all students on a single invoice, with usage reported monthly."),
+    ("data", "Location data", "Ride routes are stored for two years for maintenance planning and are never sold. A rider can delete route history from settings."),
+    ("data", "What is shared", "Only the minimum needed to run the scheme is shared with the city: dock occupancy and bike counts, never personal routes."),
+    ("data", "Access requests", "A request to see the data held on an account is answered within 30 days, as the data protection law requires."),
+    ("lost", "Left something on a bike", "Items found on a bike go to the hub where the bike is docked and are kept for 30 days."),
+    ("lost", "Lost phone", "A phone lost during a ride can be traced from the account page, and the ride closed by support if the bike is docked."),
+    ("weather", "Rain", "Riding in rain is allowed. Rides during a red weather warning are free and the late fee is waived."),
+    ("weather", "Heat", "During a heat warning, electric bike charging pauses and hubs hand out water at staffed locations."),
+    ("community", "Suggest a hub", "A hub can be suggested from the app; suggestions are reviewed twice a year with the city."),
+    ("community", "Report a hazard", "A hazard such as a blocked lane or a broken dock is reported from the app and passed to the city the same day."),
+]
+
+
+def documents():
+    return [{"id": "d%02d" % i, "topic": topic, "title": title, "text": text}
+            for i, (topic, title, text) in enumerate(DOCS, start=1)]

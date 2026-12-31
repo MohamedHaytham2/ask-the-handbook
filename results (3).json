@@ -1,0 +1,74 @@
+{
+  "questions": 24,
+  "top1": 16,
+  "top1_rate": 0.6667,
+  "in_top3": 20,
+  "in_top3_rate": 0.8333,
+  "off_topic_questions": 6,
+  "correctly_refused": 6,
+  "mean_ms": 0.062,
+  "p95_ms": 0.073,
+  "followups_correct": 4,
+  "followups": 4,
+  "misses": [
+    {
+      "question": "how do I stop my pass for a while",
+      "expected": "Freezing a pass",
+      "got": [
+        "Cancelling a pass"
+      ],
+      "note": "right entry, not first"
+    },
+    {
+      "question": "what happens after 45 minutes",
+      "expected": "Ride length",
+      "got": [
+        "Single rides"
+      ],
+      "note": "right entry, not first"
+    },
+    {
+      "question": "what if I never bring the bike back",
+      "expected": "Lost bike fee",
+      "got": [
+        "Parking"
+      ]
+    },
+    {
+      "question": "can I take a bike outside the city",
+      "expected": "Out of area",
+      "got": [
+        "Parking"
+      ]
+    },
+    {
+      "question": "how far does an electric bike go",
+      "expected": "Bike types",
+      "got": [
+        "Left something on a bike"
+      ],
+      "note": "right entry, not first"
+    },
+    {
+      "question": "how old must I be",
+      "expected": "Age",
+      "got": []
+    },
+    {
+      "question": "how do I report a broken brake",
+      "expected": "Reporting a fault",
+      "got": [
+        "Reporting a broken dock"
+      ]
+    },
+    {
+      "question": "how long are ride routes kept",
+      "expected": "Location data",
+      "got": [
+        "Receipts"
+      ],
+      "note": "right entry, not first"
+    }
+  ],
+  "wrongly_answered": []
+}
