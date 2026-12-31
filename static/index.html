@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the Handbook — answers only from the entries</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>Ask the Handbook</div>
+  <p class="tag" data-en="A bike-share handbook, fifty-nine entries, and a chat that will not answer from anywhere else." data-ar="دليل مشاركة الدراجات، ٥٩ مدخل، ومحادثة مش هتجاوب من بره الدليل.">A bike-share handbook, fifty-nine entries, and a chat that will not answer from anywhere else.</p>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" class="on">EN</button>
+    <button type="button" data-lang="ar">ع</button>
+  </div>
+</header>
+
+<main>
+  <section class="chat">
+    <div class="thread" id="thread"></div>
+    <div class="starters" id="starters"></div>
+    <form class="ask" id="ask">
+      <input id="q" type="text" autocomplete="off" placeholder="Ask about a pass, a dock, a rule…" aria-label="Your question">
+      <button type="submit" id="send" data-en="Ask" data-ar="اسأل">Ask</button>
+    </form>
+    <p class="stats" id="stats"></p>
+  </section>
+
+  <aside class="sources">
+    <h2 data-en="Sources it used" data-ar="المصادر اللي استخدمها">Sources it used</h2>
+    <div id="passages"><p class="empty" data-en="Ask something and the three entries it scored will show here, with the score." data-ar="اسأل حاجة وهتلاقي التلات مداخل اللي اتقاست هنا، بالدرجة.">Ask something and the three entries it scored will show here.</p></div>
+  </aside>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
